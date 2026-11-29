@@ -51,9 +51,67 @@ const augustTracks = [
 {artist:"Herbie Hancock",title:"Maiden Voyage",album:"The Best of Herbie Hancock (Blue Note) · 1975; originally released 1965"},
 {kind:"special",label:"EXIT MUSIC",artist:"Kishi Bashi",title:"Lighght",album:"Lighght · 2014"}
 ];
+
+const aprilTracks = [
+{kind:"special",label:"PRE-SHOW MUSIC",artist:"Olivia Dean",title:"The Art of Loving",album:"The Art of Loving · 2025"},
+{artist:"Magdelana Bay",title:"Death & Romance",album:"Imaginal Disk · 2024"},
+{artist:"Miles Davis",title:"Saeta",album:"Sketches of Spain · 1960"},
+{artist:"Herb Alpert",title:"Beyond the Rain",album:"Rise · 1979"},
+{artist:"Billy Joe Walker, Jr.",title:"The Flower Song",album:"Treehouse · 1987"},
+{artist:"Queen",title:"Teo Torriatte (Let Us Cling Together)",album:"A Day At The Races · 1976"},
+{artist:"Superorganism",title:"Something For Your M.I.N.D.",album:"Superorganism · 2018"},
+{artist:"Dave Mason",title:"Sad And Deep As You",album:"Alone Together · 1970"},
+{artist:"Grace Jones",title:"Pull Up to the Bumper (7” Edit)",album:"Island Life · 1985"},
+{artist:"John Lee Hooker",title:"Tupelo (Live)",album:"The Cream · 1978"},
+{artist:"David Bowie",title:"Heroes",album:"Heroes · 1977"},
+{artist:"Five Seconds of Summer",title:"Blender",album:"5SOS5 (Deluxe Edition) · 2022"},
+{artist:"Parcels",title:"Overnight",album:"Live Vol. 1 · 2020"},
+{artist:"Lawrence Brown & Mike Curb",title:"Pursuit",album:"Mary Jane (Original Motion Picture Soundtrack) · 1968"},
+{artist:"Neko Case",title:"Man",album:"The Worse Things Get, the Harder I Fight, the Harder I Fight, the More I Love You · 2013"},
+{artist:"The Seatbelts",title:"Tank!",album:"Cowboy Bebop · 1998"},
+{artist:"D’Angelo and the Vanguard",title:"Really Love",album:"Black Messiah · 2014"},
+{artist:"Cedar",title:"Transcendence",album:""},
+{artist:"Medium Build",title:"I Never Learned To Dance",album:"Health · 2022"},
+{artist:"Floating Points",title:"Movement 6",album:"Promises · 2021"},
+{artist:"Prince",title:"Mountains",album:"Parade · 1986"},
+{artist:"Gene Ammons",title:"Skylark",album:"The Soulful Moods of Gene Ammons · 1962"},
+{artist:"Pink Floyd",title:"Careful With That Axe, Eugene",album:"Live at Pompeii · 1972"},
+{artist:"Donny Hathaway",title:"The Ghetto",album:"Live · 1971"},
+{artist:"Sam Cooke",title:"Bring It On Home To Me",album:"Live at the Harlem Square Club · 1963"},
+{kind:"special",label:"EXIT MUSIC",artist:"Chet Baker",title:"Chet",album:"Chet · 1959"}
+];
+const marchTracks = [
+{kind:"special",label:"PRE-SHOW MUSIC",artist:"Land of Talk",title:"Cloak & Cypher",album:"Cloak & Cypher · 2010"},
+{artist:"Hubert Laws",title:"Feelin’ Alright",album:"Crying Song · 1969"},
+{artist:"Darlingside",title:"The Ancestor",album:"Pilot Machines · 2012"},
+{artist:"Leroy Carr",title:"Rocks In My Bed",album:"Symposium in Blues · 1966"},
+{artist:"The Command All-Stars",title:"Theme From Polovetzian Dances",album:"Persuasive Percussion Volume 3 · 1960"},
+{artist:"Chris Isaak",title:"Wicked Game",album:"Heart Shaped World · 1989"},
+{artist:"Santana",title:"Taboo",album:"Santana III · 1971"},
+{artist:"Harry Connick, Jr.",title:"Don’t Get Around Much Anymore",album:"When Harry Met Sally… · 1989"},
+{artist:"Yoshihiro Matsuura",title:"Your Your Baby (Reprise)",album:"This Time For You · 1985"},
+{artist:"Berlioz",title:"Jazz Is For Ordinary People",album:"Jazz Is For Ordinary People · 2023"},
+{artist:"Ninajirachi",title:"Infohazard",album:"I Love My Computer · 2025"},
+{artist:"T-Rex",title:"Jeepster",album:"Electric Warrior · 1971"},
+{artist:"Comus",title:"Song to Comus",album:"First Utterance · 1971"},
+{artist:"M83",title:"Go",album:"Junk · 2016"},
+{artist:"The Pointer Sisters",title:"Yes We Can Can",album:"The Pointer Sisters · 1973"},
+{artist:"The Black Keys",title:"Little Black Submarines",album:"El Camino · 2011"},
+{artist:"Bernie Worrell",title:"Hold On",album:"All The Woo In The World · 1978"},
+{artist:"The Dells",title:"Plastic People",album:"Face To Face · 1978"},
+{artist:"Strawberry Alarm Clock",title:"I’m Comin’ Home",album:"Beyond The Valley Of The Dolls · 1970"},
+{artist:"The Marías",title:"No One Noticed",album:"Submarine · 2024"},
+{artist:"Fenomenon",title:"Solara",album:"Pacific Memories: the early tapes · 2006"},
+{artist:"UNT One O’Clock Lab Band",title:"Dizzyland",album:"Lab 2017 · 2017"},
+{artist:"Arctic Monkeys",title:"Arabella",album:"AM · 2013"},
+{artist:"Racing Mount Pleasant",title:"Call It Easy",album:"Racing Mount Pleasant · 2025"}
+];
+
 const playlists = {
 june:{tracks,month:"JUNE",year:"2026",count:26,description:"A little bit of everything, played loud and listened to closely.",equipment:[["Turntable","Rega NAIA"],["Cartridge","Dynavector Te Kaitora Rua MC"],["Phono preamplifier","Rega Fono MC"],["Amplifier","Rogue Audio Cronus Magnum III"]]},
-august:{tracks:augustTracks,month:"AUGUST",year:"2026",count:14,description:"The records and sounds from our August 2026 gathering.",equipment:[["Turntable","Rega Naia"],["Cartridge","Aphelion"],["Phono stage","Rega Aria"],["Preamplifier","Naim NSC222"],["Power amplifier","Naim NAP250"],["Speakers","ProAc D48"],["Subwoofer","JL Audio Fathom f112"],["Signal cabling","Nordost"]],comments:[{author:"Rick",initial:"R",message:"Was the Dire Straits an OG Pressing?",reply:{author:"Jocelyn",initial:"J",message:"Yes, found it for only $5"}}]}
+august:{tracks:augustTracks,month:"AUGUST",year:"2026",count:14,description:"The records and sounds from our August 2026 gathering.",equipment:[["Turntable","Rega Naia"],["Cartridge","Aphelion"],["Phono stage","Rega Aria"],["Preamplifier","Naim NSC222"],["Power amplifier","Naim NAP250"],["Speakers","ProAc D48"],["Subwoofer","JL Audio Fathom f112"],["Signal cabling","Nordost"]],comments:[{author:"Rick",initial:"R",message:"Was the Dire Straits an OG Pressing?",reply:{author:"Jocelyn",initial:"J",message:"Yes, found it for only $5"}}]},
+april:{tracks:aprilTracks,month:"APRIL",year:"2026",count:24,description:"The records and sounds from CVN Listening Room Night 8, April 16, 2026.",equipment:[["Turntable","Linn Klimax LP12"],["Phono preamplifier","Linn Urika I"],["Preamplifier","Audio Research LS-2 tube preamp"],["Power amplifier","Audio Research S-200 stereo amp"],["Speakers","Sonus faber Electa Maxima"],["Subwoofer","Sonus faber Gravis III"],["Signal cabling","Nordost"]] },
+march:{tracks:marchTracks,month:"MARCH",year:"2026",count:23,description:"The records and sounds from CVN Listening Room Night 7, March 19, 2026.",equipment:[["Turntable","Rega Naia"],["Cartridge","Dynavector Te Kaitora Rua"],["Phono preamplifier","Rega Fono MC"],["Preamplifier","Naim NSC222"],["Power amplifier","Naim NAP250"],["Speakers","Wilson Audio SabrinaV"],["Signal cabling","Nordost"]]}
 };
 let activePlaylist="june";
 const modal=document.getElementById("playlist-modal"),list=document.getElementById("playlist-list"),openButton=document.getElementById("open-playlist"),augustButton=document.getElementById("open-august-playlist");let previousFocus;
@@ -65,6 +123,7 @@ function renderPlaylist(){const playlist=playlists[activePlaylist];const activeT
 
 const prototypePollVotes={};
 let pollHasVoted={};
+try{Object.keys(playlists).forEach(key=>{const saved=sessionStorage.getItem("cvn-poll-vote-"+key);if(saved!==null){pollHasVoted[key]=true;prototypePollVotes[key]={[saved]:1};}});}catch(error){}
 function renderPoll(){
  const playlist=playlists[activePlaylist];
  const choices=playlist.tracks.filter(track=>track.kind!=="special");
@@ -92,9 +151,10 @@ document.getElementById("submit-poll").addEventListener("click",()=>{
  prototypePollVotes[activePlaylist]=prototypePollVotes[activePlaylist]||{};
  prototypePollVotes[activePlaylist][index]=(prototypePollVotes[activePlaylist][index]||0)+1;
  pollHasVoted[activePlaylist]=true;
+ try{sessionStorage.setItem("cvn-poll-vote-"+activePlaylist,String(index));}catch(error){}
  renderPoll();
 });
-function openModal(which="june"){activePlaylist=which;const playlist=playlists[activePlaylist];modal.querySelector(".modal-header .eyebrow").textContent="THE CVN LISTENING ROOM · "+playlist.month+" "+playlist.year;modal.querySelector("#modal-title").textContent=playlist.month.charAt(0)+playlist.month.slice(1).toLowerCase()+" "+playlist.year+" Playlist";modal.querySelector(".playlist-intro p").textContent=playlist.description;modal.querySelector(".playlist-intro span").textContent=playlist.count+" TRACKS · PRE-SHOW TO EXIT MUSIC";modal.querySelector(".equipment-list").innerHTML=playlist.equipment.map(([label,value])=>"<li><span>"+label+"</span><strong>"+value+"</strong></li>").join("");const comments=playlist.comments||[{author:"Bob",initial:"B",message:"Thanks for hosting!",detail:"June 19"},{author:"Rick",initial:"R",message:"How much is the ZZ Top One Step at the store?"}];modal.querySelector(".playlist-comments-heading span:last-child").textContent=(comments.length+(comments.some(c=>c.reply)?1:0))+" COMMENTS";modal.querySelector(".playlist-comments-content").innerHTML=comments.map(c=>`<div class="playlist-comment"><span class="playlist-comment-initial" aria-hidden="true">${c.initial}</span><p>“${c.message}” <span>— ${c.author}${c.detail?" · "+c.detail:""}</span></p></div>${c.reply?`<div class="playlist-comment playlist-comment-reply"><span class="playlist-comment-initial" aria-hidden="true">${c.reply.initial}</span><p>“${c.reply.message}” <span>— ${c.reply.author} · Reply</span></p></div>`:""}`).join("");modal.querySelector(".equipment-section .eyebrow").textContent="THE LISTENING SETUP";modal.querySelector(".modal-footer span").textContent="THE "+playlist.month+" "+playlist.year+" LISTENING SESSION";renderPoll();renderPlaylist();previousFocus=document.activeElement;modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";modal.querySelector(".close-modal").focus();}
+function openModal(which="june"){activePlaylist=which;const playlist=playlists[activePlaylist];modal.querySelector(".modal-header .eyebrow").textContent="THE CVN LISTENING ROOM · "+playlist.month+" "+playlist.year;modal.querySelector("#modal-title").textContent=playlist.month.charAt(0)+playlist.month.slice(1).toLowerCase()+" "+playlist.year+" Playlist";modal.querySelector(".playlist-intro p").textContent=playlist.description;modal.querySelector(".playlist-intro span").textContent=playlist.count+" TRACKS · PRE-SHOW TO EXIT MUSIC";modal.querySelector(".equipment-list").innerHTML=playlist.equipment.map(([label,value])=>"<li><span>"+label+"</span><strong>"+value+"</strong></li>").join("");const comments=playlist.comments||(activePlaylist==="june"?[{author:"Bob",initial:"B",message:"Thanks for hosting!",detail:"June 19"},{author:"Rick",initial:"R",message:"How much is the ZZ Top One Step at the store?"}]:[]);modal.querySelector(".playlist-comments-heading span:last-child").textContent=(comments.length+(comments.some(c=>c.reply)?1:0))+" COMMENTS";modal.querySelector(".playlist-comments-content").innerHTML=comments.map(c=>`<div class="playlist-comment"><span class="playlist-comment-initial" aria-hidden="true">${c.initial}</span><p>“${c.message}” <span>— ${c.author}${c.detail?" · "+c.detail:""}</span></p></div>${c.reply?`<div class="playlist-comment playlist-comment-reply"><span class="playlist-comment-initial" aria-hidden="true">${c.reply.initial}</span><p>“${c.reply.message}” <span>— ${c.reply.author} · Reply</span></p></div>`:""}`).join("");modal.querySelector(".equipment-section .eyebrow").textContent="THE LISTENING SETUP";modal.querySelector(".modal-footer span").textContent="THE "+playlist.month+" "+playlist.year+" LISTENING SESSION";renderPoll();renderPlaylist();previousFocus=document.activeElement;modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";modal.querySelector(".close-modal").focus();}
 function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";if(previousFocus)previousFocus.focus();}
-openButton.addEventListener("click",()=>openModal("june"));augustButton.addEventListener("click",()=>openModal("august"));modal.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",closeModal));document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("open"))closeModal();});
+openButton.addEventListener("click",()=>openModal("june"));augustButton.addEventListener("click",()=>openModal("august"));document.querySelectorAll("[data-playlist]").forEach(button=>button.addEventListener("click",()=>openModal(button.dataset.playlist)));modal.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",closeModal));document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("open"))closeModal();});
 const menuToggle=document.querySelector(".menu-toggle");menuToggle.addEventListener("click",()=>{const expanded=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!expanded));const nav=document.querySelector(".main-nav");nav.style.display=expanded?"":"flex";nav.style.position=expanded?"":"absolute";nav.style.top=expanded?"":"68px";nav.style.left=expanded?"":"0";nav.style.right=expanded?"":"0";nav.style.padding=expanded?"":"22px 7%";nav.style.background=expanded?"":"var(--paper)";nav.style.zIndex=expanded?"":"5";nav.style.flexDirection=expanded?"":"column";});
