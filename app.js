@@ -107,7 +107,155 @@ const marchTracks = [
 {artist:"Racing Mount Pleasant",title:"Call It Easy",album:"Racing Mount Pleasant · 2025"}
 ];
 
+const julyTracks = [
+  {
+    "kind": "special",
+    "label": "PRE-SHOW MUSIC",
+    "artist": "Billie Eilish",
+    "title": "HIT ME HARD AND FAST Live",
+    "album": "2026"
+  },
+  {
+    "artist": "Sam Smith",
+    "title": "I’m Not The Only One",
+    "album": "In the Lonely Hour · 2014"
+  },
+  {
+    "artist": "Jazzanova",
+    "title": "No Use",
+    "album": "Jazzanova Studio Live Session – Little Big Beat Studios · 2025"
+  },
+  {
+    "artist": "Masayoshi Takanaka",
+    "title": "Finger Dancin’",
+    "album": "Finger Dancin’ · 1980"
+  },
+  {
+    "artist": "Melody Gardot",
+    "title": "Morning Sun",
+    "album": "The Essential Melody Gardot · 2024"
+  },
+  {
+    "artist": "City and Colour",
+    "title": "The Hurry and the Harm",
+    "album": "The Hurry and the Harm · 2013"
+  },
+  {
+    "artist": "Shandi Sinnamon",
+    "title": "He’s a Dream",
+    "album": "Flashdance · 1983"
+  },
+  {
+    "artist": "Gentle Giant",
+    "title": "Why Not",
+    "album": "Gentle Giant · 1970"
+  },
+  {
+    "artist": "L’I’mpératrice",
+    "title": "Off to the Side",
+    "album": "Tako Tsubo · 2021"
+  },
+  {
+    "artist": "Stevie Ray Vaughan",
+    "title": "Tin Pan Alley",
+    "album": "Couldn’t Stand the Weather · 1984"
+  },
+  {
+    "artist": "Linda Ronstadt",
+    "title": "Skylark",
+    "album": "Lush Life · 1984"
+  },
+  {
+    "artist": "Pearl Jam",
+    "title": "Jeremy",
+    "album": "Ten · 1991"
+  },
+  {
+    "artist": "The Partridge Family",
+    "title": "I Think I Love You",
+    "album": "The Partridge Family Album · 1970"
+  },
+  {
+    "artist": "Say Anything",
+    "title": "Woe",
+    "album": "…Is A Real Boy · 2004"
+  },
+  {
+    "artist": "Riz Ortolani",
+    "title": "Brutes and Savages (Overture)",
+    "album": "Brutes and Savages · 1978"
+  },
+  {
+    "artist": "Cassandra Jenkins",
+    "title": "Hard Drive",
+    "album": "An Overview on Phenomenal Nature · 2021"
+  },
+  {
+    "artist": "Blondshell",
+    "title": "Kiss City",
+    "album": "Blondshell · 2023"
+  },
+  {
+    "artist": "Blood Incantation",
+    "title": "Inner Paths",
+    "album": "Hidden History of the Human Race · 2019"
+  },
+  {
+    "artist": "My Chemical Romance",
+    "title": "Early Sunsets Over Monroeville",
+    "album": "I Brought You My Bullets, You Brought Me Your Love · 2002"
+  },
+  {
+    "artist": "Depeche Mode",
+    "title": "Everything Counts",
+    "album": "Construction Time Again · 1983"
+  },
+  {
+    "artist": "Johnny “Guitar” Watson",
+    "title": "Superman Lover",
+    "album": "Ain’t That A Bitch · 1976"
+  },
+  {
+    "artist": "Marvin Gaye",
+    "title": "Let’s Get It On",
+    "album": "Let’s Get It On · 1973"
+  },
+  {
+    "artist": "Rush",
+    "title": "The Analog Kid",
+    "album": "Signals · 1982"
+  },
+  {
+    "artist": "Collective Soul",
+    "title": "Compliment",
+    "album": "Dosage · 1999"
+  },
+  {
+    "artist": "Les Reed",
+    "title": "Girl on a Motorcycle",
+    "album": "Girl on a Motorcycle · 1966"
+  },
+  {
+    "artist": "Radiohead",
+    "title": "Lift",
+    "album": "OK Computer OKNOTOK 1997 2017 · 2017"
+  },
+  {
+    "artist": "Khruangbin",
+    "title": "First Class",
+    "album": "Mordechai · 2020"
+  },
+  {
+    "kind": "special",
+    "label": "EXIT MUSIC",
+    "artist": "Balmorhea",
+    "title": "Clear Language",
+    "album": "2017"
+  }
+];
+
 const playlists = {
+july:{tracks:julyTracks,month:"JULY",year:"2026",count:26,description:"The records and sounds from our July 2026 gathering.",equipment:[["Turntable","McIntosh MT5"],["Cartridge","DS Audio E3 optical cartridge"],["Equalizer","DS Audio E3 equalizer"],["Integrated amplifier","Vinnie Rossi Brama integrated amplifier"],["Speakers","Sonus faber Olympica III (G3)"],["Signal cabling","Transparent signal cabling"]]},
 june:{tracks,month:"JUNE",year:"2026",count:26,description:"A little bit of everything, played loud and listened to closely.",equipment:[["Turntable","Rega NAIA"],["Cartridge","Dynavector Te Kaitora Rua MC"],["Phono preamplifier","Rega Fono MC"],["Amplifier","Rogue Audio Cronus Magnum III"]]},
 august:{tracks:augustTracks,month:"AUGUST",year:"2026",count:14,description:"The records and sounds from our August 2026 gathering.",equipment:[["Turntable","Rega Naia"],["Cartridge","Aphelion"],["Phono stage","Rega Aria"],["Preamplifier","Naim NSC222"],["Power amplifier","Naim NAP250"],["Speakers","ProAc D48"],["Subwoofer","JL Audio Fathom f112"],["Signal cabling","Nordost"]],comments:[{author:"Rick",initial:"R",message:"Was the Dire Straits an OG Pressing?",reply:{author:"Jocelyn",initial:"J",message:"Yes, found it for only $5"}}]},
 april:{tracks:aprilTracks,month:"APRIL",year:"2026",count:24,description:"The records and sounds from CVN Listening Room Night 8, April 16, 2026.",equipment:[["Turntable","Linn Klimax LP12"],["Phono preamplifier","Linn Urika I"],["Preamplifier","Audio Research LS-2 tube preamp"],["Power amplifier","Audio Research S-200 stereo amp"],["Speakers","Sonus faber Electa Maxima"],["Subwoofer","Sonus faber Gravis III"],["Signal cabling","Nordost"]] },
