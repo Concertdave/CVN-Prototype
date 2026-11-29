@@ -4,3 +4,11 @@
 .playlist-actions{display:flex;align-items:center;gap:22px;flex-wrap:nowrap}
 .playlist-actions .button,.playlist-actions .text-link{font:600 11px var(--sans);letter-spacing:.3px;white-space:nowrap;padding:0;background:none;color:var(--ink);border:0}
 .playlist-actions .button span,.playlist-actions .text-link span{color:var(--rust);margin-left:7px}
+/* Monthly playlist directory: one consistent line per month. */
+.playlist-listings{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.playlist-listing{display:flex;align-items:center;gap:18px;min-height:43px;border-bottom:1px solid #cfc8bc;white-space:nowrap}
+.playlist-listing-title{font:600 11px var(--sans);letter-spacing:.3px;min-width:145px}
+.playlist-song-count{font:400 10px var(--sans);color:var(--muted);min-width:58px}
+.playlist-listing .text-link{font:600 10px var(--sans);letter-spacing:.4px;color:var(--rust);white-space:nowrap}
+.playlist-listing .text-link span{margin-left:5px}
+@media(max-width:600px){.playlist-listing{gap:12px}.playlist-listing-title{min-width:125px;font-size:10px}.playlist-song-count{min-width:48px;font-size:9px}.playlist-listing .text-link{font-size:9px}}
