@@ -29,23 +29,23 @@
 .playlist-feature-text-only .small-note{margin-top:14px}
 @media(max-width:600px){.playlist-feature-text-only{padding-top:48px;padding-bottom:48px}.playlist-feature-text-only .playlist-copy h2{font-size:45px}.playlist-archive{max-width:100%}}
 
-/* Playlist poll */
-.playlist-poll{padding:24px 0 22px;border-bottom:1px solid var(--line)}
+/* Compact poll, placed after the track listing */
+.playlist-poll{margin-top:22px;padding:14px 16px 12px;background:#eef0e7;border:1px solid var(--line)}
 .poll-heading .eyebrow{margin:0 0 8px}
-.poll-heading h3{font:500 23px/1.25 var(--serif);margin:0 0 7px}
+.poll-heading h3{font:500 18px/1.25 var(--serif);margin:0 0 5px}
 .poll-heading>p:last-child{font-size:10px;color:var(--muted);margin:0}
-.poll-controls{display:flex;gap:10px;align-items:center;margin-top:16px}
-.poll-controls select{flex:1;min-width:0;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:0;background:#fbfbf7;color:var(--ink);font:11px var(--sans)}
-.poll-controls .button{min-height:42px;white-space:nowrap}
+.poll-controls{display:flex;gap:8px;align-items:center;margin-top:10px}
+.poll-controls select{flex:1;min-width:0;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:0;background:#fbfbf7;color:var(--ink);font:11px var(--sans)}
+.poll-controls .button{min-height:36px;padding:10px 14px;white-space:nowrap}
 .poll-controls .button:disabled{opacity:.55;cursor:default}
 .poll-feedback{font-size:10px;color:var(--rust);margin:9px 0 0}
-.poll-note{font-size:8px;color:var(--muted);margin:12px 0 0}
-.poll-results{margin-top:16px}
-.poll-results-title{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.3px;font-weight:700;color:var(--muted);margin-bottom:11px}
-.poll-result{margin:0 0 10px}
-.poll-result-label{display:flex;justify-content:space-between;gap:12px;font-size:9px;margin-bottom:5px}
+.poll-note{font-size:7px;color:var(--muted);margin:8px 0 0}
+.poll-results{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.poll-results[hidden]{display:none}
+.poll-results-title{grid-column:1/-1;display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.3px;font-weight:700;color:var(--muted);margin-bottom:11px}
+.poll-result{margin:0 0 6px}
+.poll-result-label{display:flex;justify-content:space-between;gap:8px;font-size:8px;margin-bottom:3px}
 .poll-result-label strong{font-size:9px}
-.poll-bar{height:5px;background:#e1e4d9;overflow:hidden}
+.poll-bar{height:3px;background:#e1e4d9;overflow:hidden}
 .poll-bar span{display:block;height:100%;background:var(--rust)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:600px){.poll-controls{align-items:stretch;flex-direction:column}.poll-controls .button{width:100%;justify-content:center}.poll-heading h3{font-size:21px}}
@@ -72,3 +72,11 @@
 .add-comment-submit,.add-comment-cancel{padding:8px 12px;border:1px solid var(--line);background:#fff;font:600 11px var(--sans);cursor:pointer}
 .add-comment-submit{background:var(--ink);color:#fff;border-color:var(--ink)}
 .comment-form-note{font:10px var(--sans);color:var(--muted);margin:10px 0 0}
+
+/* Let the discussion lead the supporting modules */
+.playlist-comments{margin-top:28px;padding:20px 18px 18px;background:#fbfbf7;border:1px solid var(--line);border-top:2px solid var(--rust)}
+.playlist-comments-heading{font-size:9px;margin-bottom:12px;color:var(--rust)}
+.playlist-comment{padding:10px 0}
+.playlist-comment p{font-size:13px;line-height:1.6}
+.playlist-comment p span{font-size:10px}
+@media(max-width:600px){.poll-results{grid-template-columns:1fr}.playlist-poll{padding:13px}.playlist-comments{padding:16px 13px}}
