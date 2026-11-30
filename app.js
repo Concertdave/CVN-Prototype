@@ -273,7 +273,29 @@ function renderPlaylist(){const playlist=playlists[activePlaylist];const activeT
 
 const prototypePollVotes={};
 let pollHasVoted={};
-try{Object.keys(playlists).forEach(key=>{const saved=sessionStorage.getItem("cvn-poll-vote-"+key);if(saved!==null){pollHasVoted[key]=true;prototypePollVotes[key]={[saved]:1};}});}catch(error){}
+// Seed each monthly poll with 20 stable, simulated votes so the demo has results on first view.
+function seededPollRandom(key){
+ let seed=Array.from(key).reduce((value,char)=>((value*31)+char.charCodeAt(0))>>>0,2166136261);
+ return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+}
+Object.keys(playlists).forEach(key=>{
+ const choices=playlists[key].tracks.filter(track=>track.kind!=="special");
+ const random=seededPollRandom(key);
+ const counts={};
+ for(let vote=0;vote<20;vote++){
+  const index=Math.floor(random()*choices.length);
+  counts[index]=(counts[index]||0)+1;
+ }
+ prototypePollVotes[key]=counts;
+ try{
+  const saved=sessionStorage.getItem("cvn-poll-vote-"+key);
+  if(saved!==null&&Number.isInteger(Number(saved))&&Number(saved)>=0&&Number(saved)<choices.length){
+   const index=Number(saved);
+   counts[index]=(counts[index]||0)+1;
+   pollHasVoted[key]=true;
+  }
+ }catch(error){}
+});
 function renderPoll(){
  const playlist=playlists[activePlaylist];
  const choices=playlist.tracks.filter(track=>track.kind!=="special");
@@ -285,14 +307,12 @@ function renderPoll(){
  select.disabled=!!pollHasVoted[activePlaylist];
  button.disabled=!!pollHasVoted[activePlaylist];
  button.textContent=pollHasVoted[activePlaylist]?"Vote submitted":"Cast your vote →";
- feedback.textContent=pollHasVoted[activePlaylist]?"Thanks for weighing in. Your vote has been counted in this prototype.":"";
- results.hidden=!pollHasVoted[activePlaylist];
- if(pollHasVoted[activePlaylist]){
-  const counts=prototypePollVotes[activePlaylist]||{};
-  const total=Object.values(counts).reduce((sum,count)=>sum+count,0);
-  const ranked=choices.map((track,index)=>({track,count:counts[index]||0})).filter(item=>item.count>0).sort((a,b)=>b.count-a.count);
-  results.innerHTML='<div class="poll-results-title">CURRENT RESULTS <span>'+total+' '+(total===1?'VOTE':'VOTES')+'</span></div>'+ranked.map(item=>'<div class="poll-result"><div class="poll-result-label"><span>'+item.track.artist+' — '+item.track.title+'</span><strong>'+Math.round(item.count/total*100)+'%</strong></div><div class="poll-bar"><span style="width:'+(item.count/total*100)+'%"></span></div></div>').join("");
- }
+ feedback.textContent=pollHasVoted[activePlaylist]?"Thanks for weighing in. Your vote has been added to these sample results.":"";
+ results.hidden=false;
+ const counts=prototypePollVotes[activePlaylist]||{};
+ const total=Object.values(counts).reduce((sum,count)=>sum+count,0);
+ const ranked=choices.map((track,index)=>({track,count:counts[index]||0})).filter(item=>item.count>0).sort((a,b)=>b.count-a.count);
+ results.innerHTML='<div class="poll-results-title">SAMPLE RESULTS <span>'+total+' '+(total===1?'VOTE':'VOTES')+'</span></div>'+ranked.map(item=>'<div class="poll-result"><div class="poll-result-label"><span>'+item.track.artist+' — '+item.track.title+'</span><strong>'+Math.round(item.count/total*100)+'%</strong></div><div class="poll-bar"><span style="width:'+(item.count/total*100)+'%"></span></div></div>').join("");
 }
 document.getElementById("submit-poll").addEventListener("click",()=>{
  const select=document.getElementById("poll-song");
