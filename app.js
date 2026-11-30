@@ -263,7 +263,8 @@ august:{tracks:augustTracks,month:"AUGUST",year:"2026",count:14,description:"The
 april:{tracks:aprilTracks,month:"APRIL",year:"2026",count:24,description:"The records and sounds from CVN Listening Room Night 8, April 16, 2026.",equipment:[["Turntable","Linn Klimax LP12"],["Phono preamplifier","Linn Urika I"],["Preamplifier","Audio Research LS-2 tube preamp"],["Power amplifier","Audio Research S-200 stereo amp"],["Speakers","Sonus faber Electa Maxima"],["Subwoofer","Sonus faber Gravis III"],["Signal cabling","Nordost"]],comments:sampleComments.april },
 march:{tracks:marchTracks,month:"MARCH",year:"2026",count:23,description:"The records and sounds from CVN Listening Room Night 7, March 19, 2026.",equipment:[["Turntable","Rega Naia"],["Cartridge","Dynavector Te Kaitora Rua"],["Phono preamplifier","Rega Fono MC"],["Preamplifier","Naim NSC222"],["Power amplifier","Naim NAP250"],["Speakers","Wilson Audio SabrinaV"],["Signal cabling","Nordost"]],comments:sampleComments.march}
 };
-let activePlaylist="june";\nconst augustPreview=document.querySelector(".august-preview-tracks");
+let activePlaylist="june";
+const augustPreview=document.querySelector(".august-preview-tracks");
 
 const modal=document.getElementById("playlist-modal"),list=document.getElementById("playlist-list"),openButton=document.getElementById("open-playlist"),augustButton=document.getElementById("open-august-playlist");let previousFocus;
 const artworkCache=new Map();
