@@ -245,3 +245,49 @@
     font-size:13px;
   }
 }
+
+/* Featured-month equipment follows the songs in the Sound of the Night module. */
+.featured-equipment{
+  margin-top:18px;
+  padding:18px 2px 2px;
+  border-top:1px solid var(--line);
+}
+.featured-equipment-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:8px;
+  color:var(--rust);
+  font:700 9px/1.4 var(--sans);
+  letter-spacing:1.35px;
+}
+.featured-equipment-heading span:last-child{
+  color:var(--muted);
+  font-size:8px;
+  font-weight:500;
+}
+.featured-equipment-list{
+  list-style:none;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 24px;
+  margin:0;
+  padding:0;
+}
+.featured-equipment-list li{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid #e6e8df;
+  font:11px/1.45 var(--sans);
+}
+.featured-equipment-list li span{color:var(--muted)}
+.featured-equipment-list li strong{text-align:right;font-weight:600}
+@media(max-width:600px){
+  .featured-equipment{margin-top:14px;padding-top:15px}
+  .featured-equipment-list{grid-template-columns:1fr}
+  .featured-equipment-list li{font-size:12px}
+}
