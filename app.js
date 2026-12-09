@@ -1,5 +1,5 @@
 
-const sessionTarget=new Date("2026-12-15T18:00:00-06:00").getTime();
+const sessionTarget=new Date("2026-12-17T18:00:00-06:00").getTime();
 function updateSessionCountdown(){const el=document.getElementById("session-countdown");if(!el)return;const remaining=sessionTarget-Date.now();if(remaining<=0){el.innerHTML='<span class="countdown-label">THE LISTENING SESSION IS UNDERWAY</span>';return;}const days=Math.floor(remaining/86400000),hours=Math.floor((remaining%86400000)/3600000),minutes=Math.floor((remaining%3600000)/60000),seconds=Math.floor((remaining%60000)/1000);document.getElementById("countdown-days").textContent=String(days).padStart(2,"0");document.getElementById("countdown-hours").textContent=String(hours).padStart(2,"0");document.getElementById("countdown-minutes").textContent=String(minutes).padStart(2,"0");document.getElementById("countdown-seconds").textContent=String(seconds).padStart(2,"0");}
 updateSessionCountdown();setInterval(updateSessionCountdown,1000);
 
