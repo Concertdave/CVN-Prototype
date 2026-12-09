@@ -294,7 +294,7 @@
 /* August community listening photo */
 .august-listening-photo{margin:0 0 22px;position:relative;overflow:hidden;background:#d9ddd1}
 .august-listening-photo img{display:block;width:100%;height:auto;aspect-ratio:638/290;object-fit:cover}
-.august-listening-photo figcaption{padding:10px 12px;background:var(--ink);color:#fff;font-size:8px;letter-spacing:1.7px;font-weight:700}
+
 @media(max-width:600px){.august-listening-photo{margin-bottom:16px}}
 
-.august-listening-photo{margin:0 0 20px;width:100%;max-width:420px}.august-listening-photo img{display:block;width:100%;height:auto;aspect-ratio:638/290;object-fit:cover}.august-listening-photo figcaption{font-size:8px;letter-spacing:1.5px;color:var(--muted);padding-top:9px}
+.august-listening-photo{margin:0 0 20px;width:100%;max-width:420px}.august-listening-photo img{display:block;width:100%;height:auto;aspect-ratio:638/290;object-fit:cover}
