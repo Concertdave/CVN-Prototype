@@ -122,3 +122,35 @@
   .equipment-list li{font-size:12px}
   .playlist-comment p{font-size:14px}
 }
+
+/* Make the previous-playlists disclosure easier to notice and open. */
+.playlist-archive{
+  margin-top:30px;
+  border:1px solid #aeb79d;
+  border-radius:6px;
+  background:#f7f8f2;
+  box-shadow:0 2px 7px rgba(37,39,31,.06);
+}
+.playlist-archive summary{
+  padding:17px 16px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.8px;
+  color:var(--ink);
+  position:relative;
+}
+.playlist-archive summary:after{
+  content:"+";
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border:1px solid var(--rust);
+  border-radius:50%;
+  font-size:17px;
+  line-height:1;
+}
+.playlist-archive[open] summary:after{content:"−"}
+.playlist-archive summary:hover{background:#eef0e7}
+.playlist-archive summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.playlist-archive-list{padding:0 16px 12px}
