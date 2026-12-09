@@ -85,3 +85,40 @@
 /* Unofficial prototype notice across the top of the homepage */
 .prototype-notice{width:100%;padding:10px 18px;background:var(--ink);color:#f7f7f2;text-align:center;font:600 10px/1.4 var(--sans);letter-spacing:1.1px;text-transform:uppercase}
 @media(max-width:600px){.prototype-notice{padding:10px 14px;font-size:9px;letter-spacing:.7px}}
+
+
+/* Slightly larger supporting text across page modules; announcement banner unchanged. */
+.hero-description{font-size:15px}
+.session-info>p:last-child{font-size:12px}
+.session-meta{font-size:11px}
+.playlist-copy>p:not(.eyebrow):not(.small-note){font-size:14px}
+.conversation-card>p:not(.card-category){font-size:11px}
+.card-footer{font-size:9px}
+.discover-copy>p:not(.eyebrow){font-size:12px}
+.track-artist{font-size:11px}
+.track-title{font-size:13px}
+.track-album{font-size:9px}
+.equipment-list li{font-size:11px}
+.august-preview-track strong{font-size:14px}
+.august-preview-details>span{font-size:12px}
+.poll-heading>p:last-child{font-size:11px}
+.poll-controls select{font-size:12px}
+.poll-feedback{font-size:11px}
+.poll-note{font-size:8px}
+.poll-result-label{font-size:9px}
+.poll-result-label strong{font-size:10px}
+.playlist-comment p{font-size:14px}
+.playlist-comment p span{font-size:11px}
+.add-comment-form label{font-size:12px}
+.add-comment-form input,.add-comment-form textarea{font-size:13px}
+.comment-form-note{font-size:11px}
+@media(max-width:600px){
+  .hero-description{font-size:15px}
+  .session-meta{font-size:11px}
+  .conversation-card>p:not(.card-category){font-size:11px}
+  .track-artist{font-size:11px}
+  .track-title{font-size:13px}
+  .track-album{font-size:9px}
+  .equipment-list li{font-size:12px}
+  .playlist-comment p{font-size:14px}
+}
