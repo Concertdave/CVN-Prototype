@@ -208,3 +208,40 @@
   .playlist-archive summary{padding:16px 14px;font-size:10px}
   .playlist-archive-list{padding:0 12px 8px}
 }
+
+/* Give the playlist conversation CTA stronger visual presence. */
+.playlist-feature-text-only #open-august-playlist{
+  min-height:50px;
+  padding:16px 25px;
+  border:1px solid var(--ink);
+  border-radius:3px;
+  background:var(--ink);
+  color:#fff;
+  font:700 13px/1.2 var(--sans);
+  letter-spacing:.45px;
+  box-shadow:0 3px 0 rgba(37,39,31,.16);
+  transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.playlist-feature-text-only #open-august-playlist span{
+  color:#c4d0a8;
+  font-size:16px;
+  margin-left:14px;
+}
+.playlist-feature-text-only #open-august-playlist:hover{
+  background:var(--rust);
+  border-color:var(--rust);
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 5px 12px rgba(37,39,31,.16);
+}
+.playlist-feature-text-only #open-august-playlist:focus-visible{
+  outline:3px solid #aab58d;
+  outline-offset:3px;
+}
+@media(max-width:600px){
+  .playlist-feature-text-only #open-august-playlist{
+    min-height:50px;
+    padding:16px 22px;
+    font-size:13px;
+  }
+}
