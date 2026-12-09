@@ -154,3 +154,57 @@
 .playlist-archive summary:hover{background:#eef0e7}
 .playlist-archive summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 .playlist-archive-list{padding:0 16px 12px}
+
+
+/* Make the previous-playlists archive easier to notice and invite interaction. */
+.playlist-archive{
+  margin-top:30px;
+  max-width:620px;
+  border:1px solid #cbd1bf;
+  border-radius:6px;
+  background:rgba(255,255,255,.42);
+  overflow:hidden;
+  transition:background .18s ease,border-color .18s ease;
+}
+.playlist-archive:hover,
+.playlist-archive[open]{
+  background:#fbfbf7;
+  border-color:var(--rust);
+}
+.playlist-archive summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:17px 18px;
+  color:var(--ink);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.15px;
+  cursor:pointer;
+  transition:color .18s ease;
+}
+.playlist-archive summary:before{
+  content:"♫";
+  color:var(--rust);
+  font-size:17px;
+  line-height:1;
+  margin-right:2px;
+}
+.playlist-archive summary:after{
+  content:"+";
+  float:none;
+  margin-left:auto;
+  color:var(--rust);
+  font-size:20px;
+  line-height:1;
+  font-weight:400;
+}
+.playlist-archive[open] summary:after{content:"−"}
+.playlist-archive-list{padding:0 18px 10px}
+.playlist-archive .playlist-listing:first-child{border-top:1px solid var(--line)}
+@media(max-width:600px){
+  .playlist-archive{margin-top:24px}
+  .playlist-archive summary{padding:16px 14px;font-size:10px}
+  .playlist-archive-list{padding:0 12px 8px}
+}
