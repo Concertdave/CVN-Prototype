@@ -269,7 +269,7 @@ const augustPreview=document.querySelector(".august-preview-tracks");
 const modal=document.getElementById("playlist-modal"),list=document.getElementById("playlist-list"),openButton=document.getElementById("open-playlist"),augustButton=document.getElementById("open-august-playlist");let previousFocus;
 const artworkCache=new Map();
 function discogsSearchUrl(track){const query=[track.artist,track.album.split(" · ")[0]].join(" ");return "https://www.discogs.com/search/?"+new URLSearchParams({q:query,type:"release",country:"US"}).toString();}
-function requestItunes(params){return new Promise((resolve,reject)=>{const callback="itunesArtwork_"+Math.random().toString(36).slice(2);const script=document.createElement("script");const cleanup=()=>{delete window[callback];script.remove();};const timer=setTimeout(()=>{cleanup();reject(new Error("Artwork lookup timed out"));},12000);window[callback]=data=>{clearTimeout(timer);cleanup();resolve(data);};script.onerror=()=>{clearTimeout(timer);cleanup();reject(new Error("Artwork lookup failed"));};script.src="https://itunes.apple.com/search?"+new URLSearchParams({...params,callback}).toString();document.head.appendChild(script);});}
+async function requestItunes(params){const response=await fetch("/api/artwork?"+new URLSearchParams(params).toString(),{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("Artwork proxy returned "+response.status);return response.json();}
 async function findArtwork(track){
  const key=track.artist+"|"+track.album;
  if(artworkCache.has(key))return artworkCache.get(key);
