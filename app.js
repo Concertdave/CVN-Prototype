@@ -274,35 +274,32 @@ async function findArtwork(track){
  const key=track.artist+"|"+track.album;
  if(artworkCache.has(key))return artworkCache.get(key);
  const album=track.album.split(" · ")[0];
- const norm=value=>(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const norm=value=>(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const artist=norm(track.artist),wanted=norm(album);
  const request=(async()=>{
-  // Prefer a US Discogs release so the thumbnail reflects the pressing being linked.
+  // First try the Discogs search endpoint. It may be unavailable to browser requests,
+  // so artwork lookup must not depend on it.
   try{
-   const params=new URLSearchParams({artist:track.artist,release_title:album,type:"release",country:"US",per_page:"15",sort:"have",sort_order:"desc"});
-   const response=await fetch("https://api.discogs.com/database/search?"+params.toString(),{headers:{"Accept":"application/vnd.discogs.v2.discogs+json"}});
+   const params=new URLSearchParams({q:track.artist+" "+album,type:"release",country:"US",per_page:"10"});
+   const response=await fetch("https://api.discogs.com/database/search?"+params.toString());
    if(response.ok){
     const data=await response.json();
-    const results=(data.results||[]).map(item=>{
-     const title=norm(item.title);
-     const artistMatch=title.includes(artist);
-     const albumMatch=title.includes(wanted);
-     const usMatch=(item.country||"").toLowerCase()==="us";
-     return {...item,score:(artistMatch?4:0)+(albumMatch?5:0)+(usMatch?3:0)+(item.cover_image?1:0)};
-    }).filter(item=>item.cover_image&&item.score>=8).sort((a,b)=>b.score-a.score);
-    if(results[0]?.cover_image)return results[0].cover_image;
+    const matches=(data.results||[]).filter(item=>item.cover_image&&norm(item.title).includes(artist)&&norm(item.title).includes(wanted));
+    if(matches.length)return matches[0].cover_image;
    }
   }catch(error){}
-  // iTunes is a fallback when Discogs has no usable US-release artwork.
+  // Reliable fallback: Apple's public Search API via JSONP (avoids browser CORS restrictions).
   try{
-   const data=await requestItunes({term:track.artist+" "+album,entity:"album",limit:"25"});
+   const data=await requestItunes({term:track.artist+" "+album,entity:"album",limit:"50"});
    const results=data?.results||[];
    const scored=results.map(item=>{
     const a=norm(item.artistName),c=norm(item.collectionName);
-    return {...item,score:(a===artist?5:a.includes(artist)||artist.includes(a)?3:0)+(c===wanted?6:c.includes(wanted)||wanted.includes(c)?4:0)};
+    const artistScore=a===artist?4:(a.includes(artist)||artist.includes(a)?2:0);
+    const albumScore=c===wanted?6:(c.includes(wanted)||wanted.includes(c)?4:0);
+    return {...item,score:artistScore+albumScore};
    }).sort((a,b)=>b.score-a.score);
-   const match=scored[0];
-   return match&&match.score>=5?match.artworkUrl100?.replace(/100x100bb/,"600x600bb"):null;
+   const match=scored.find(item=>item.artworkUrl100);
+   return match?.artworkUrl100?.replace(/100x100bb/,"600x600bb")||null;
   }catch(error){return null;}
  })();
  artworkCache.set(key,request);
