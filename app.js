@@ -270,7 +270,32 @@ const modal=document.getElementById("playlist-modal"),list=document.getElementBy
 const artworkCache=new Map();
 function discogsSearchUrl(track){const query=[track.artist,track.album.split(" · ")[0]].join(" ");return "https://www.discogs.com/search/?"+new URLSearchParams({q:query,type:"release",country:"US"}).toString();}
 function requestItunes(params){return new Promise((resolve,reject)=>{const callback="itunesArtwork_"+Math.random().toString(36).slice(2);const script=document.createElement("script");const cleanup=()=>{delete window[callback];script.remove();};const timer=setTimeout(()=>{cleanup();reject(new Error("Artwork lookup timed out"));},12000);window[callback]=data=>{clearTimeout(timer);cleanup();resolve(data);};script.onerror=()=>{clearTimeout(timer);cleanup();reject(new Error("Artwork lookup failed"));};script.src="https://itunes.apple.com/search?"+new URLSearchParams({...params,callback}).toString();document.head.appendChild(script);});}
-async function findArtwork(track){const key=track.artist+"|"+track.album;if(artworkCache.has(key))return artworkCache.get(key);const album=track.album.split(" · ")[0];const norm=s=>(s||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");const artist=norm(track.artist),wanted=norm(album);const request=(async()=>{try{const data=await requestItunes({term:track.artist+" "+album,entity:"album",limit:"25"});const results=data?.results||[];const scored=results.map(item=>{const a=norm(item.artistName),c=norm(item.collectionName);return {...item,score:(a===artist?5:a.includes(artist)||artist.includes(a)?3:0)+(c===wanted?6:c.includes(wanted)||wanted.includes(c)?4:0)};}).sort((a,b)=>b.score-a.score);const match=scored[0];return match&&match.score>=5?match.artworkUrl100?.replace(/100x100bb/,"600x600bb"):null;}catch(error){return null;}})();artworkCache.set(key,request);return request;}
+async function findArtwork(track){
+ const key=track.artist+"|"+track.album;
+ if(artworkCache.has(key))return artworkCache.get(key);
+ const album=track.album.split(" · ")[0];
+ const norm=value=>(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const artist=norm(track.artist),wanted=norm(album);
+ const request=(async()=>{
+  try{
+   const data=await requestItunes({term:track.artist+" "+album,entity:"album",limit:"50"});
+   const results=data?.results||[];
+   const scored=results.map(item=>{
+    const a=norm(item.artistName),c=norm(item.collectionName);
+    const score=(a===artist?5:(a.includes(artist)||artist.includes(a)?3:0))+
+      (c===wanted?6:(c.includes(wanted)||wanted.includes(c)?4:0));
+    return {...item,score};
+   }).filter(item=>item.artworkUrl100).sort((a,b)=>b.score-a.score);
+   // Prefer the best artist/album match, but never hide artwork solely because
+   // Apple's naming differs slightly from the playlist metadata.
+   const match=scored.find(item=>item.score>=4)||scored[0];
+   if(match?.artworkUrl100)return match.artworkUrl100.replace(/100x100bb/,"600x600bb");
+  }catch(error){console.warn("iTunes artwork lookup failed:",track.artist,track.album,error);}
+  return null;
+ })();
+ artworkCache.set(key,request);
+ return request;
+}
 // Set this key to the month featured in the Sound of the Night module.
 const featuredPlaylistKey="august";
 function renderAugustPreview(){
