@@ -277,18 +277,7 @@ async function findArtwork(track){
  const norm=value=>(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const artist=norm(track.artist),wanted=norm(album);
  const request=(async()=>{
-  // First try the Discogs search endpoint. It may be unavailable to browser requests,
-  // so artwork lookup must not depend on it.
-  try{
-   const params=new URLSearchParams({q:track.artist+" "+album,type:"release",country:"US",per_page:"10"});
-   const response=await fetch("https://api.discogs.com/database/search?"+params.toString());
-   if(response.ok){
-    const data=await response.json();
-    const matches=(data.results||[]).filter(item=>item.cover_image&&norm(item.title).includes(artist)&&norm(item.title).includes(wanted));
-    if(matches.length)return matches[0].cover_image;
-   }
-  }catch(error){}
-  // Reliable fallback: Apple's public Search API via JSONP (avoids browser CORS restrictions).
+  // iTunes first: its Search API is more reliable for browser-side artwork lookups.
   try{
    const data=await requestItunes({term:track.artist+" "+album,entity:"album",limit:"50"});
    const results=data?.results||[];
@@ -299,8 +288,19 @@ async function findArtwork(track){
     return {...item,score:artistScore+albumScore};
    }).sort((a,b)=>b.score-a.score);
    const match=scored.find(item=>item.artworkUrl100);
-   return match?.artworkUrl100?.replace(/100x100bb/,"600x600bb")||null;
-  }catch(error){return null;}
+   if(match?.artworkUrl100)return match.artworkUrl100.replace(/100x100bb/,"600x600bb");
+  }catch(error){}
+  // Discogs is a secondary source when iTunes has no artwork.
+  try{
+   const params=new URLSearchParams({q:track.artist+" "+album,type:"release",country:"US",per_page:"10"});
+   const response=await fetch("https://api.discogs.com/database/search?"+params.toString());
+   if(response.ok){
+    const data=await response.json();
+    const matches=(data.results||[]).filter(item=>item.cover_image&&norm(item.title).includes(artist)&&norm(item.title).includes(wanted));
+    if(matches.length)return matches[0].cover_image;
+   }
+  }catch(error){}
+  return null;
  })();
  artworkCache.set(key,request);
  return request;
