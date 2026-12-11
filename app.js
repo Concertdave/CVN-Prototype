@@ -270,7 +270,44 @@ const modal=document.getElementById("playlist-modal"),list=document.getElementBy
 const artworkCache=new Map();
 function discogsSearchUrl(track){const query=[track.artist,track.album.split(" · ")[0]].join(" ");return "https://www.discogs.com/search/?"+new URLSearchParams({q:query,type:"release",country:"US"}).toString();}
 function requestItunes(params){return new Promise((resolve,reject)=>{const callback="itunesArtwork_"+Math.random().toString(36).slice(2);const script=document.createElement("script");const cleanup=()=>{delete window[callback];script.remove();};const timer=setTimeout(()=>{cleanup();reject(new Error("Artwork lookup timed out"));},12000);window[callback]=data=>{clearTimeout(timer);cleanup();resolve(data);};script.onerror=()=>{clearTimeout(timer);cleanup();reject(new Error("Artwork lookup failed"));};script.src="https://itunes.apple.com/search?"+new URLSearchParams({...params,callback}).toString();document.head.appendChild(script);});}
-async function findArtwork(track){const key=track.artist+"|"+track.album;if(artworkCache.has(key))return artworkCache.get(key);const album=track.album.split(" · ")[0];const norm=s=>(s||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");const artist=norm(track.artist),wanted=norm(album);const request=(async()=>{try{const data=await requestItunes({term:track.artist+" "+album,entity:"album",limit:"25"});const results=data?.results||[];const scored=results.map(item=>{const a=norm(item.artistName),c=norm(item.collectionName);return {...item,score:(a===artist?5:a.includes(artist)||artist.includes(a)?3:0)+(c===wanted?6:c.includes(wanted)||wanted.includes(c)?4:0)};}).sort((a,b)=>b.score-a.score);const match=scored[0];return match&&match.score>=5?match.artworkUrl100?.replace(/100x100bb/,"600x600bb"):null;}catch(error){return null;}})();artworkCache.set(key,request);return request;}
+async function findArtwork(track){
+ const key=track.artist+"|"+track.album;
+ if(artworkCache.has(key))return artworkCache.get(key);
+ const album=track.album.split(" · ")[0];
+ const norm=value=>(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const artist=norm(track.artist),wanted=norm(album);
+ const request=(async()=>{
+  // Prefer a US Discogs release so the thumbnail reflects the pressing being linked.
+  try{
+   const params=new URLSearchParams({artist:track.artist,release_title:album,type:"release",country:"US",per_page:"15",sort:"have",sort_order:"desc"});
+   const response=await fetch("https://api.discogs.com/database/search?"+params.toString(),{headers:{"Accept":"application/vnd.discogs.v2.discogs+json"}});
+   if(response.ok){
+    const data=await response.json();
+    const results=(data.results||[]).map(item=>{
+     const title=norm(item.title);
+     const artistMatch=title.includes(artist);
+     const albumMatch=title.includes(wanted);
+     const usMatch=(item.country||"").toLowerCase()==="us";
+     return {...item,score:(artistMatch?4:0)+(albumMatch?5:0)+(usMatch?3:0)+(item.cover_image?1:0)};
+    }).filter(item=>item.cover_image&&item.score>=8).sort((a,b)=>b.score-a.score);
+    if(results[0]?.cover_image)return results[0].cover_image;
+   }
+  }catch(error){}
+  // iTunes is a fallback when Discogs has no usable US-release artwork.
+  try{
+   const data=await requestItunes({term:track.artist+" "+album,entity:"album",limit:"25"});
+   const results=data?.results||[];
+   const scored=results.map(item=>{
+    const a=norm(item.artistName),c=norm(item.collectionName);
+    return {...item,score:(a===artist?5:a.includes(artist)||artist.includes(a)?3:0)+(c===wanted?6:c.includes(wanted)||wanted.includes(c)?4:0)};
+   }).sort((a,b)=>b.score-a.score);
+   const match=scored[0];
+   return match&&match.score>=5?match.artworkUrl100?.replace(/100x100bb/,"600x600bb"):null;
+  }catch(error){return null;}
+ })();
+ artworkCache.set(key,request);
+ return request;
+}
 // Set this key to the month featured in the Sound of the Night module.
 const featuredPlaylistKey="august";
 function renderAugustPreview(){
